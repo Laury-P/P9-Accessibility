@@ -2,6 +2,7 @@ package fr.opc.practice.p9a11y
 
 import android.content.res.ColorStateList
 import android.os.Bundle
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.doOnTextChanged
 import fr.opc.practice.p9a11y.databinding.ActivityCase3Binding
