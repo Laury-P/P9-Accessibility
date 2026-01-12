@@ -15,16 +15,16 @@ class Case1Activity : AppCompatActivity() {
         setContentView(view)
         var quantity = 0
 
-        binding.quantityText.text = "$quantity"
+        binding.quantityText.text = getString(R.string.quantity_text,quantity)
         binding.addButton.setOnClickListener {
             quantity++
-            binding.quantityText.text = "$quantity"
+            binding.quantityText.text = getString(R.string.quantity_text,quantity)
         }
 
         binding.removeButton.setOnClickListener {
             if (quantity > 0) {
                 quantity--
-                binding.quantityText.text = "$quantity"
+                binding.quantityText.text = getString(R.string.quantity_text,quantity)
             } else {
                 Toast.makeText(this, getString(R.string.impossible_d_avoir_une_quantit_n_gative), Toast.LENGTH_SHORT)
                     .show()

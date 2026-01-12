@@ -3,8 +3,13 @@
     <string name="cas_3_formulaire_de_connexion">Cas 3: Formulaire de connexion</string>
     <string name="cas_2_carte_de_suggestion_de_recettes">Cas 2 : Carte de suggestion de recettes</string>
     <string name="cas_1_bouton_d_ajout_au_panier">Cas 1 : Bouton d\'ajout au panier</string>
+    <string name="ajout_au_panier">Ajouter au panier</string>
+    <string name="retirer_du_panier">Retirer du panier</string>
+    <string name="quantity_text">%1$d</string>
+
     <string name="cas_1">Cas 1 :</string>
     <string name="impossible_d_avoir_une_quantit_n_gative">Impossible d\'avoir une quantité négative</string>
+
     <string name="cas_2">Cas 2 :</string>
     <string name="cd_ajouter_aux_favoris">Ajouter aux favoris</string>
     <string name="ajouter">Ajouter</string>

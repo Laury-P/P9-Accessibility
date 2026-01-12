@@ -26,31 +26,38 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:text="@string/demo_product_name"
-            android:textSize="60px"
+            android:textSize="20sp"
             android:layout_weight="1"/>
 
         <ImageButton
             android:id="@+id/removeButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:minWidth="48dp"
             android:src="@drawable/ic_remove"
+            android:contentDescription="@string/retirer_du_panier"
             />
 
         <TextView
             android:id="@+id/quantityText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            tools:text="0"
-            android:textSize="60px"
             android:layout_margin="20dp"
-            android:textColor="@color/gray400"/>
+            android:textColor="@color/gray600"
+            android:textSize="20sp"
+            tools:text="0"
+            android:accessibilityLiveRegion="polite"/>
 
         <ImageButton
             android:id="@+id/addButton"
-
+            android:contentDescription="@string/ajout_au_panier"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:minWidth="48dp"
             android:src="@drawable/ic_add"
+
             />
 
 
