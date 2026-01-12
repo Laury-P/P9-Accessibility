@@ -15,8 +15,11 @@
     <string name="ajouter">Ajouter</string>
     <string name="demo_cookie_text">Cookies au chocolat</string>
     <string name="recette_ajout_au_panier">Recette ajoutée au panier</string>
+
     <string name="cas_3">Cas 3 :</string>
     <string name="pseudo">Pseudonyme :</string>
+    <string name="pseudo_invalid">Pseudo trop court. Il doit faire au moins 3 caractères.</string>
+    <string name="pseudo_valid">Pseudo valide</string>
     <string name="validate">Valider</string>
     <string name="demo_product_name">Nom du produit</string>
 
