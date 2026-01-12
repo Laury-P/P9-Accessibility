@@ -1,18 +1,18 @@
 package fr.opc.practice.p9a11y
 
 import android.os.Bundle
-import android.view.View
-import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.cardview.widget.CardView
+import androidx.core.view.ViewCompat
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import fr.opc.practice.p9a11y.databinding.ActivityCase2Binding
-import kotlinx.coroutines.flow.MutableStateFlow
 
 class Case2Activity : AppCompatActivity() {
     private lateinit var binding: ActivityCase2Binding
 
     private var recipe: Recipe = Recipe()
+
+    private var favoriteActionID: Int? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -59,72 +59,34 @@ class Case2Activity : AppCompatActivity() {
             getString(
                 R.string.accessibility_recipe_card_description,
                 recipe.title,
-                if (recipe.isFavourite) "" else "pas"
+                recipe.isFavourite
             )
-        binding.recipeCard.accessibilityDelegate =
-            object : View.AccessibilityDelegate() {
-                override fun onInitializeAccessibilityNodeInfo(
-                    host: View,
-                    info: AccessibilityNodeInfo
-                ) {
-                    super.onInitializeAccessibilityNodeInfo(host, info)
 
-                    info.className = CardView::class.java.name
-                    info.isScrollable = true
+        ViewCompat.replaceAccessibilityAction(
+            binding.recipeCard,
+            AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_CLICK,
+            getString(R.string.open_recipe),
+            null
+        )
 
-                    info.addAction(
-                        AccessibilityNodeInfo.AccessibilityAction(
-                            1001,
-                            getString(R.string.open_recipe)
-                        )
-                    )
+        ViewCompat.addAccessibilityAction(
+            binding.recipeCard,
+            getString(R.string.open_recipe)
+        ) { _, _ ->
+            goToRecipeInstruction()
+            true
+        }
+        ViewCompat.addAccessibilityAction(
+            binding.recipeCard,
+            getString(R.string.add_to_basket)
+        ) { _, _ ->
+            addToBasket(recipe.ingredients)
+            true
+        }
 
-                    info.addAction(
-                        AccessibilityNodeInfo.AccessibilityAction(
-                            1002,
-                            getString(R.string.add_to_basket)
-                        )
-                    )
+        createOrUpdateFavoriteAction()
 
-                    info.addAction(
-                        AccessibilityNodeInfo.AccessibilityAction(
-                            1003,
-                            if (recipe.isFavourite) getString(R.string.cd_retirer_des_favoris) else
-                            getString(R.string.cd_ajouter_aux_favoris)
-                        )
-                    )
 
-                }
-
-                override fun performAccessibilityAction(
-                    host: View,
-                    action: Int,
-                    args: Bundle?
-                ): Boolean {
-                    return when (action) {
-                        1001 -> {
-                            goToRecipeInstruction()
-                            true
-                        }
-
-                        1002 -> {
-                            addToBasket(recipe.ingredients)
-                            true
-                        }
-
-                        1003 -> {
-                            toggleFavoriteButton()
-                            val message =
-                                if (recipe.isFavourite) "Recette ajoutée aux favoris" else "Recette retirée des favoris"
-                            host.announceForAccessibility(message)
-                            true
-                        }
-
-                        else -> super.performAccessibilityAction(host, action, args)
-
-                    }
-                }
-            }
     }
 
     /**
@@ -146,12 +108,19 @@ class Case2Activity : AppCompatActivity() {
     private fun toggleFavoriteButton() {
         recipe.isFavourite = !recipe.isFavourite
         setFavouriteButtonIcon(recipe.isFavourite)
-        binding.recipeCard.contentDescription =
-            getString(
-                R.string.accessibility_recipe_card_description,
-                recipe.title,
-                if (recipe.isFavourite) "" else "pas"
+        binding.recipeCard.contentDescription = getString(
+            R.string.accessibility_recipe_card_description,
+            recipe.title,
+            if (recipe.isFavourite) "" else "pas"
+        )
+
+        val message =
+            "recette " + if (recipe.isFavourite) getString(R.string.cd_ajouter_aux_favoris) else getString(
+                R.string.cd_retirer_des_favoris
             )
+        binding.recipeCard.announceForAccessibility(message)
+
+        createOrUpdateFavoriteAction()
     }
 
     /**
@@ -164,6 +133,19 @@ class Case2Activity : AppCompatActivity() {
             binding.favouriteButton.setImageResource(R.drawable.ic_favourite_off)
         }
     }
+
+    private fun createOrUpdateFavoriteAction() {
+        favoriteActionID?.let { ViewCompat.removeAccessibilityAction(binding.recipeCard, it) }
+
+        favoriteActionID = ViewCompat.addAccessibilityAction(
+            binding.recipeCard,
+            if (recipe.isFavourite) getString(R.string.cd_retirer_des_favoris) else getString(R.string.cd_ajouter_aux_favoris)
+        ) { _, _ ->
+            toggleFavoriteButton()
+            true
+        }
+    }
+
 
 }
 
