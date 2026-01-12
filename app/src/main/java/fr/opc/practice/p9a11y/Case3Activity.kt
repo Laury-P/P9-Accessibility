@@ -18,10 +18,13 @@ class Case3Activity : AppCompatActivity() {
         binding.pseudoEdit.doOnTextChanged { text, _, _, _ ->
             text?.length?.let { textLength ->
                 binding.validateButton.isEnabled = textLength > 2
-                binding.pseudoEdit.backgroundTintList = if (textLength > 2) {
-                    ColorStateList.valueOf(resources.getColor(R.color.green400, theme))
+                if (textLength > 2) {
+                    binding.pseudoLayout.setHelperTextColor(ColorStateList.valueOf(resources.getColor(R.color.green400, theme)))
+                    binding.pseudoLayout.helperText = getString(R.string.pseudo_valid)
+                    binding.pseudoLayout.error = null
                 } else {
-                    ColorStateList.valueOf(resources.getColor(R.color.red400, theme))
+                    binding.pseudoLayout.helperText = null
+                    binding.pseudoLayout.error = getString(R.string.pseudo_invalid)
                 }
             }
         }
