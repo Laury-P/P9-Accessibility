@@ -12,9 +12,13 @@
 
     <string name="cas_2">Cas 2 :</string>
     <string name="cd_ajouter_aux_favoris">Ajouter aux favoris</string>
+    <string name="cd_retirer_des_favoris">Retirer des favoris</string>
     <string name="ajouter">Ajouter</string>
+    <string name="open_recipe">Ouvrir la recette</string>
+    <string name="add_to_basket">Ajouter les ingredients au panier</string>
     <string name="demo_cookie_text">Cookies au chocolat</string>
     <string name="recette_ajout_au_panier">Recette ajoutée au panier</string>
+    <string name="accessibility_recipe_card_description">Recette : %1$s. %2$s dans les favoris</string>
 
     <string name="cas_3">Cas 3 :</string>
     <string name="pseudo">Pseudonyme :</string>
