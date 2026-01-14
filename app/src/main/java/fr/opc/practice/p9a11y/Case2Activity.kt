@@ -28,7 +28,7 @@ class Case2Activity : AppCompatActivity() {
      * Cette fonction initialise le contenue visuel de l'ecran de recipeCard.
      */
     private fun initRecipeCard(recipe: Recipe) {
-        var isFavourite = recipe.isFavourite
+        val isFavourite = recipe.isFavourite
         binding.productTitle.text = recipe.title
         binding.productImage.setImageResource(recipe.imageUrl)
 
