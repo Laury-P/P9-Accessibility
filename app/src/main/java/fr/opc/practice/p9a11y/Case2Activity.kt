@@ -59,7 +59,7 @@ class Case2Activity : AppCompatActivity() {
             getString(
                 R.string.accessibility_recipe_card_description,
                 recipe.title,
-                recipe.isFavourite
+                if (recipe.isFavourite) "" else "pas"
             )
 
         ViewCompat.replaceAccessibilityAction(
@@ -90,7 +90,7 @@ class Case2Activity : AppCompatActivity() {
     }
 
     /**
-     * Cette fonction ajoute les ingrédients de la recette au panier. *
+     * Cette fonction ajoute les ingrédients de la recette au panier.
      * Pour le moment elle affiche seulement un toast avec un message.
      */
     private fun addToBasket(ingredients: List<String>) {
@@ -98,6 +98,9 @@ class Case2Activity : AppCompatActivity() {
             .show()
     }
 
+    /**
+     * Cette fonction représente l'action d'allé au détail de la recette par l'affichage d'un toast
+     */
     private fun goToRecipeInstruction() {
         Toast.makeText(this, getString(R.string.open_recipe), Toast.LENGTH_SHORT).show()
     }
@@ -134,6 +137,9 @@ class Case2Activity : AppCompatActivity() {
         }
     }
 
+    /**
+     * Cette fonction créé ou met à jour l'action accessible favoris en fonction de l'état actuel de la recette.
+     */
     private fun createOrUpdateFavoriteAction() {
         favoriteActionID?.let { ViewCompat.removeAccessibilityAction(binding.recipeCard, it) }
 
